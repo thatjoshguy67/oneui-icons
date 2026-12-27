@@ -6,7 +6,9 @@ export default defineConfig({
   dts: true,
   sourcemap: true,
   clean: true,
-  minify: true,
+  // Whitespace minification strips the pure annotations needed by downstream bundlers.
+  minifyIdentifiers: true,
+  minifySyntax: true,
   treeshake: true,
   splitting: false,
   outDir: 'dist',

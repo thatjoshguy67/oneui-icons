@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <path d="M5.04,17.47C5.71,17 6.53,16.6 7.46,16.29" fill="none" stroke="black" fill-rule="evenodd" stroke-width="1.7"/>
+  <path d="M3.04,11.87L6.77,11.87C6.77,10.26 7.02,8.75 7.45,7.45C6.53,7.14 5.71,6.74 5.03,6.27" fill="none" stroke="black" fill-rule="evenodd" stroke-width="1.7"/>
+  <path d="M18.71,6.27C18.04,6.74 17.22,7.15 16.3,7.45C16.73,8.75 16.98,10.26 16.98,11.87L20.71,11.87" fill="none" stroke="black" fill-rule="evenodd" stroke-width="1.7"/>
+  <path d="M20.71,11.87L16.98,11.87C16.98,13.48 16.73,14.99 16.3,16.29C17.22,16.6 18.04,17 18.71,17.47" fill="none" stroke="black" fill-rule="evenodd" stroke-width="1.7"/>
+  <path d="M11.88,11.87L6.78,11.87C6.78,13.48 7.03,14.99 7.46,16.29C8.76,15.86 10.27,15.61 11.88,15.61L11.88,11.87Z" fill="none" stroke="black" fill-rule="evenodd" stroke-width="1.7"/>
+  <path d="M11.88,8.14L11.88,11.87" fill="none" stroke="black" fill-rule="evenodd" stroke-width="1.7"/>
+  <path d="M16.98,11.87L11.88,11.87" fill="none" stroke="black" fill-rule="evenodd" stroke-width="1.7"/>
+  <path d="M11.88,8.14C10.27,8.14 8.76,7.89 7.46,7.46" fill="none" stroke="black" fill-rule="evenodd" stroke-width="1.7"/>
+  <path d="M11.88,8.14C13.49,8.14 15,7.89 16.3,7.46" fill="none" stroke="black" fill-rule="evenodd" stroke-width="1.7"/>
+  <path d="M16.29,16.29C14.99,15.86 13.48,15.61 11.87,15.61" fill="none" stroke="black" fill-rule="evenodd" stroke-width="1.7"/>
+  <path d="M21.26,11.87C21.26,6.69 17.06,2.49 11.88,2.49C6.7,2.49 2.5,6.69 2.5,11.87C2.5,17.05 6.7,21.25 11.88,21.25C17.06,21.25 21.26,17.05 21.26,11.87Z" fill="none" stroke="black" fill-rule="evenodd" stroke-width="1.7"/>
+</svg>

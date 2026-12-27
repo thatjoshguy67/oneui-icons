@@ -1,6 +1,6 @@
 {
   "name": "@thatjoshguy/oneui-icons",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A comprehensive collection of One UI style icons as React + TypeScript components",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -18,8 +18,8 @@
   "sideEffects": false,
   "scripts": {
     "generate": "node scripts/generate.js",
-    "build": "tsup",
-    "prepublishOnly": "npm run generate && npm run build",
+    "build": "npm run generate && tsup",
+    "prepublishOnly": "npm run build",
     "clean": "rm -rf dist src/icons"
   },
   "keywords": [
@@ -35,13 +35,19 @@
   "author": "Josh Skinner <thatjoshguy>",
   "license": "MIT",
   "peerDependencies": {
-    "react": "^18.0.0"
+    "react": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
-    "@types/react": "^18.2.0",
-    "react": "^18.2.0",
+    "@types/react": "^19.2.17",
+    "esbuild": "^0.28.1",
+    "react": "^19.2.8",
     "tsup": "^8.0.0",
-    "typescript": "^5.3.0"
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "tsup": {
+      "esbuild": "$esbuild"
+    }
   },
   "repository": {
     "type": "git",

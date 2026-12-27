@@ -6,7 +6,7 @@ Your OneUI Icons NPM package is ready for publishing and use.
 
 ### 📊 Package Statistics
 
-- **Total Icons**: 973 SVG files converted to React components
+- **Total Icons**: 1,484 React components
 - **Package Size**: 
   - ESM Bundle: 1.37 MB (with source maps: 2.11 MB)
   - CJS Bundle: 1.42 MB (with source maps: 2.11 MB)
@@ -26,7 +26,7 @@ oneui-icons/
 ├── .npmignore            # NPM publish ignore rules
 ├── example.tsx           # Usage examples
 │
-├── SVG/                  # Original 973 SVG files
+├── SVG/                  # SVG sources for recent additions
 │
 ├── scripts/
 │   └── generate.js       # SVG to React converter script
@@ -34,7 +34,7 @@ oneui-icons/
 ├── src/
 │   ├── types.ts          # IconProps interface
 │   ├── index.ts          # Main export file (auto-generated)
-│   └── icons/            # 973 generated React components
+│   └── icons/            # 1,484 generated React components
 │       ├── Warning.tsx
 │       ├── Wifi.tsx
 │       └── ... (971 more)

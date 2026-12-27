@@ -1,13 +1,13 @@
 # One UI Icons
 
-A comprehensive collection of 973 One UI style icons as customizable React + TypeScript components.
+A comprehensive collection of 1,484 One UI style icons as customizable React + TypeScript components.
 
 [![npm version](https://img.shields.io/npm/v/@thatjoshguy/oneui-icons.svg)](https://www.npmjs.com/package/@thatjoshguy/oneui-icons)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## Features
 
-✨ **973 Icons** - Complete One UI icon set  
+✨ **1,484 Icons** - Complete One UI icon set<br>
 ⚛️ **React Components** - First-class React + TypeScript support  
 🎨 **Customizable** - Easily change size and color via props  
 🌲 **Tree-shakeable** - Only bundle the icons you use  
@@ -152,7 +152,18 @@ interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'width' | 'height'> {
 
 ## Available Icons
 
-This package includes 973 icons from the OneUI design system. Here are some examples:
+The collection includes 38 icons from Samsung apps whose manifests declare One UI 9.5. The version identifies the source build. Individual designs may also appear in older releases.
+
+| Source app | Version | Example exports |
+| --- | --- | --- |
+| Voice Recorder | 21.5.95.41 | `AiTranscribe`, `MicrophoneSettings`, `SpeakerSummary` |
+| Memory | 1.0.00.60 | `MemoryCollection`, `ImageStack`, `AddCalendarTask` |
+| Reminder | 12.8.05.22 | `EarlyReminder` |
+| Calendar | 12.8.05.20 | `EventInvitation`, `AddReminder` |
+| Phone | 16.4.00.42 | `AiCallScreening`, `ReportSpam` |
+| Video Editor | 7.6.00.31 | `CinematicLook`, `MotionBlur`, `TextAnimation` |
+
+Other examples include
 
 - `Warning`
 - `Wifi`
@@ -182,6 +193,18 @@ import { Warning, Wifi } from '@thatjoshguy/oneui-icons';
 // ❌ Avoid this - imports everything
 import * as Icons from '@thatjoshguy/oneui-icons';
 ```
+
+## Finding icons in your editor
+
+Start typing a familiar name in a named import. For example, `Bin`, `Trash` and `Delete` all refer to the same component. Their outline variants share the same artwork too.
+
+```tsx
+import { Trash, BinOutline, Gear, Bell, Mail, Plus } from '@thatjoshguy/oneui-icons';
+```
+
+Other examples include `User` for `Profile`, `Cart` for `Shopping`, `Torch` for `Flashlight` and `Check` for `Selected`. See the [alias list](scripts/aliases.js) for more. The generator also adds matching `Outline` and `Filled` names when those variants exist.
+
+When building a gallery from all exports, use `Object.values(Icons)` with a `Set` to show each component once.
 
 ## Icon Naming Convention
 
@@ -223,7 +246,7 @@ npm run clean
 
 ```
 oneui-icons/
-├── SVG/              # Original SVG files (973 icons)
+├── SVG/              # SVG sources for recent additions
 ├── scripts/          # Build scripts
 │   └── generate.js   # SVG to React converter
 ├── src/

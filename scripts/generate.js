@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const aliases = require('./aliases');
 
 const SVG_DIR = path.join(__dirname, '../SVG');
 const OUTPUT_DIR = path.join(__dirname, '../src/icons');
@@ -74,22 +75,9 @@ function svgToJsx(svgContent) {
     // Convert style attribute to React style object
     .replace(/style="mask-type:alpha"/g, 'style={{maskType:"alpha"}}')
     .replace(/style="mask-type:luminance"/g, 'style={{maskType:"luminance"}}')
-    // Replace hardcoded colors with prop
-    .replace(/fill="white"/g, 'fill={color}')
-    .replace(/stroke="white"/g, 'stroke={color}')
-    .replace(/fill="black"/g, 'fill={color}')
-    .replace(/stroke="black"/g, 'stroke={color}')
-    .replace(/fill="#fff"/gi, 'fill={color}')
-    .replace(/stroke="#fff"/gi, 'stroke={color}')
-    .replace(/fill="#ffffff"/gi, 'fill={color}')
-    .replace(/stroke="#ffffff"/gi, 'stroke={color}')
-    .replace(/fill="#000"/gi, 'fill={color}')
-    .replace(/stroke="#000"/gi, 'stroke={color}')
-    .replace(/fill="#000000"/gi, 'fill={color}')
-    .replace(/stroke="#000000"/gi, 'stroke={color}')
-    // Handle fill and stroke without quotes (some SVGs might have this)
-    .replace(/fill=white/g, 'fill={color}')
-    .replace(/stroke=white/g, 'stroke={color}');
+    // Mask luminance must stay independent of the foreground colour.
+    .replace(/<mask\b[\s\S]*?<\/mask>|(fill|stroke)="(?:currentColor|white|black|#fff(?:fff)?|#000(?:000)?)"/gi,
+      (match, paint) => paint ? `${paint}={color}` : match);
 }
 
 // Extract the SVG content (everything inside <svg>...</svg>)
@@ -118,30 +106,30 @@ function generateComponent(svgContent, componentName) {
   const svgBody = extractSvgBody(svgContent);
   const jsxBody = svgToJsx(svgBody);
   const viewBox = extractViewBox(svgContent);
+  const root = svgContent.match(/<svg\b[^>]*>/)[0];
+  const fill = svgToJsx(root.match(/\bfill="[^"]*"/)?.[0] ?? 'fill="none"');
   
   return `import React from 'react';
 import type { IconProps } from '../types';
 
-export const ${componentName}: React.FC<IconProps> = ({
+export const ${componentName}: React.FC<IconProps> = /* @__PURE__ */ globalThis.Object.assign(({
   size = 24,
   color = 'white',
   className,
   ...props
-}) => (
+}: IconProps) => (
   <svg
     width={size}
     height={size}
     viewBox="${viewBox}"
-    fill="none"
+    ${fill}
     xmlns="http://www.w3.org/2000/svg"
     className={className}
     {...props}
   >
     ${jsxBody}
   </svg>
-);
-
-${componentName}.displayName = '${componentName}';
+), { displayName: '${componentName}' });
 `;
 }
 
@@ -149,86 +137,67 @@ ${componentName}.displayName = '${componentName}';
 function generateComponents() {
   console.log('🚀 Starting icon generation...');
   
-  // Create output directory if it doesn't exist
-  if (!fs.existsSync(OUTPUT_DIR)) {
-    fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-  }
-  
-  // Read all SVG files
-  const svgFiles = fs.readdirSync(SVG_DIR).filter(file => file.endsWith('.svg'));
-  console.log(`📁 Found ${svgFiles.length} SVG files`);
-  
-  const componentNames = new Map();
-  let newCount = 0;
-  let replacedCount = 0;
-  let errorCount = 0;
-  
-  // Process each SVG file — overwrites existing components (newer version wins)
-  svgFiles.forEach((filename, index) => {
-    try {
-      let componentName = toPascalCase(filename);
-      
-      if (componentNames.has(componentName)) {
-        const count = componentNames.get(componentName);
-        componentNames.set(componentName, count + 1);
-        componentName = `${componentName}${count + 1}`;
-      } else {
-        componentNames.set(componentName, 1);
-      }
-      
-      const svgPath = path.join(SVG_DIR, filename);
-      const outputPath = path.join(OUTPUT_DIR, `${componentName}.tsx`);
-      
-      const existed = fs.existsSync(outputPath);
-      
-      const svgContent = fs.readFileSync(svgPath, 'utf8');
-      const componentCode = generateComponent(svgContent, componentName);
-      fs.writeFileSync(outputPath, componentCode);
-      
-      if (existed) {
-        replacedCount++;
-      } else {
-        newCount++;
-      }
-      
-      if ((index + 1) % 100 === 0) {
-        console.log(`  ✓ Processed ${index + 1}/${svgFiles.length} files...`);
-      }
-    } catch (error) {
-      console.error(`  ✗ Error processing ${filename}:`, error.message);
-      errorCount++;
+  // Derive the public API solely from vector sources, never from an old build.
+  const components = new Map();
+  for (const file of fs.readdirSync(SVG_DIR).filter(f => f.endsWith('.svg')).sort()) {
+    const svg = fs.readFileSync(path.join(SVG_DIR, file), 'utf8');
+    if (/<image\b/i.test(svg)) {
+      console.warn(`Skipping embedded image: ${file}`);
+      continue;
     }
-  });
-  
-  console.log(`\n✅ Generated from SVGs: ${newCount} new, ${replacedCount} replaced`);
-  if (errorCount > 0) {
-    console.log(`⚠️  Failed to generate ${errorCount} components`);
+    const name = toPascalCase(file);
+    if (!/^[A-Za-z][A-Za-z0-9]*$/.test(name) || components.has(name)) {
+      throw new Error(`Invalid or duplicate icon name ${name} from ${file}`);
+    }
+    components.set(name, generateComponent(svg, name));
   }
-  
-  // Build index from ALL component files in src/icons/ (existing + newly generated)
-  console.log('\n📝 Generating index.ts from all components...');
-  const allComponentFiles = fs.readdirSync(OUTPUT_DIR)
-    .filter(file => file.endsWith('.tsx'))
-    .map(file => file.replace('.tsx', ''))
-    .sort();
-  
+
+  // Catch missing sources before replacing a working index or any components.
+  if (fs.existsSync(INDEX_FILE)) {
+    const previous = fs.readFileSync(INDEX_FILE, 'utf8');
+    const targets = [...previous.matchAll(/from ['"]\.\/icons\/(\w+)['"]/g)].map(m => m[1]);
+    const missing = [...new Set(targets.filter(name => !components.has(name)))];
+    if (missing.length) throw new Error(`Missing SVG sources for ${missing.join(', ')}`);
+  }
+
+  const allComponentFiles = [...components.keys()].sort();
   const exports = allComponentFiles
     .map(name => `export { ${name} } from './icons/${name}';`)
     .join('\n');
   
+  // Re-export the original component so identity, props and tree shaking are preserved.
+  const canonical = new Set(allComponentFiles);
+  const used = new Set(canonical);
+  const aliasExports = [];
+  for (const [name, alternatives] of Object.entries(aliases)) {
+    if (!canonical.has(name)) throw new Error(`Unknown alias target: ${name}`);
+    for (const suffix of ['', 'Outline', 'Filled']) {
+      const target = name + suffix;
+      if (!canonical.has(target)) continue;
+      for (const alternative of alternatives) {
+        const alias = alternative + suffix;
+        if (used.has(alias)) throw new Error(`Duplicate icon name: ${alias}`);
+        used.add(alias);
+        aliasExports.push(`export { ${target} as ${alias} } from './icons/${target}';`);
+      }
+    }
+  }
+
   const indexContent = `// Auto-generated file. Do not edit manually.
 export type { IconProps } from './types';
 
 ${exports}
+
+// Alternative names for the same components
+${aliasExports.join('\n')}
 `;
   
+  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  for (const [name, code] of components) {
+    fs.writeFileSync(path.join(OUTPUT_DIR, `${name}.tsx`), code);
+  }
   fs.writeFileSync(INDEX_FILE, indexContent);
-  console.log('✅ Index file generated');
-  
-  console.log('\n🎉 Icon generation complete!');
-  console.log(`   New icons added: ${newCount}`);
-  console.log(`   Existing icons replaced: ${replacedCount}`);
-  console.log(`   Total components: ${allComponentFiles.length}`);
+  console.log(`Generated ${components.size} icons and ${aliasExports.length} aliases`);
 }
 
 // Run the generator
