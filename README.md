@@ -68,7 +68,7 @@ export function NetworkControls() {
 
 ## Find an icon
 
-This source tree contains **1,731 icons** and **270 aliases**. The links above follow the main branch. For the exact names available in your installed version, use your editor’s autocomplete inside a named import.
+This source tree contains **1,735 icons** and **270 aliases**. The links above follow the main branch. For the exact names available in your installed version, use your editor’s autocomplete inside a named import.
 
 Most filenames map to PascalCase component names. For example, `wifi_video_call.svg` becomes `WifiVideoCall`. You can also search by familiar alternatives.
 

@@ -1,6 +1,6 @@
 {
   "name": "@thatjoshguy/oneui-icons",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "One UI SVG icons for React 18 and 19 with TypeScript definitions, customizable size and color, and searchable aliases",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

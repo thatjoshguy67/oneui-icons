@@ -50,6 +50,7 @@ function svgToJsx(svgContent) {
     .replace(/stroke-dashoffset/g, 'strokeDashoffset')
     .replace(/stroke-opacity/g, 'strokeOpacity')
     .replace(/stop-color/g, 'stopColor')
+    .replace(/stopColor="currentColor"/g, 'stopColor={color}')
     .replace(/stop-opacity/g, 'stopOpacity')
     .replace(/flood-color/g, 'floodColor')
     .replace(/flood-opacity/g, 'floodOpacity')
@@ -104,7 +105,14 @@ function extractViewBox(svgContent) {
 // Generate React component from SVG
 function generateComponent(svgContent, componentName) {
   const svgBody = extractSvgBody(svgContent);
-  const jsxBody = svgToJsx(svgBody);
+  let jsxBody = svgToJsx(svgBody);
+  // Each rendered copy needs its own paint servers when icons use different colors.
+  const hasGradients = /<(?:radial|linear)Gradient\b/.test(svgBody);
+  if (hasGradients) {
+    jsxBody = jsxBody
+      .replace(/\bid="([\w-]+)"/g, 'id={id + "-$1"}')
+      .replace(/"url\(#([\w-]+)\)"/g, '{"url(#" + id + "-$1)"}');
+  }
   const viewBox = extractViewBox(svgContent);
   const root = svgContent.match(/<svg\b[^>]*>/)[0];
   const fill = svgToJsx(root.match(/\bfill="[^"]*"/)?.[0] ?? 'fill="none"');
@@ -117,7 +125,7 @@ export const ${componentName}: React.FC<IconProps> = /* @__PURE__ */ globalThis.
   color = 'white',
   className,
   ...props
-}: IconProps) => (
+}: IconProps) => ${hasGradients ? '{\n  const id = React.useId();\n  return (' : '('}
   <svg
     width={size}
     height={size}
@@ -129,7 +137,7 @@ export const ${componentName}: React.FC<IconProps> = /* @__PURE__ */ globalThis.
   >
     ${jsxBody}
   </svg>
-), { displayName: '${componentName}' });
+)${hasGradients ? ';\n}' : ''}, { displayName: '${componentName}' });
 `;
 }
 

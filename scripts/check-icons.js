@@ -18,6 +18,15 @@ for (const name of names) {
 assert.match(component('SystemuiIcAbleSolid'), /<svg[^>]*fill=\{color\}/);
 assert.match(component('IcFoldableSend'), /stroke=\{color\}/);
 
+// The halo follows the foreground color, while its backing remains translucent black.
+for (const name of ['CameraBlur', 'PhotoEditorBlur']) {
+  const icon = component(name);
+  assert.match(icon, /React\.useId\(\)/);
+  assert.match(icon, /<radialGradient id=\{id \+ "(-[\w-]+)"\}[\s\S]*fill=\{"url\(#" \+ id \+ "\1\)"\}/);
+  assert.match(icon, /stopColor=\{color\}/);
+  assert.match(icon, /fill="rgb\(0, 0, 0\)" fillOpacity="0\./);
+}
+
 // Each additional signal level lights another bar or arc.
 for (const [prefix, max] of Object.entries({
   StatSysSignal: 4, StatSysSignal5level: 5, IcSatelliteConnected: 2,
