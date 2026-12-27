@@ -1,15 +1,25 @@
-# One UI Icons
+<div align="center">
 
-[![npm version](https://img.shields.io/npm/v/@thatjoshguy/oneui-icons.svg)](https://www.npmjs.com/package/@thatjoshguy/oneui-icons)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/thatjoshguy67/oneui-icons/blob/main/LICENSE)
+<img src="docs/readme/icon.png" width="112" alt="One UI Icons icon">
 
-Use Samsung One UI icons as inline SVG components in React 18 or 19. The package includes TypeScript declarations, ES modules and CommonJS builds.
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/title-dark.png">
+    <img src="docs/readme/title.png" width="217" alt="One UI Icons">
+  </picture>
+</h1>
 
-[Browse SVGs](https://github.com/thatjoshguy67/oneui-icons/tree/main/SVG) · [Find component names](https://github.com/thatjoshguy67/oneui-icons/blob/main/src/index.ts) · [View on npm](https://www.npmjs.com/package/@thatjoshguy/oneui-icons)
+Use Samsung One UI icons as inline SVG components in React 18 and 19.
 
-![18 One UI icons including Phone, AddContact, Wifi, Settings, AiTranscribe, MemoryCollection and SplitVideo](https://raw.githubusercontent.com/thatjoshguy67/oneui-icons/main/docs/one-ui-icons.png)
+[View&nbsp;on&nbsp;npm](https://www.npmjs.com/package/@thatjoshguy/oneui-icons) · [Browse&nbsp;SVGs](https://github.com/thatjoshguy67/oneui-icons/tree/main/SVG) · [Components](https://github.com/thatjoshguy67/oneui-icons/blob/main/src/index.ts) · [Quick&nbsp;start](#quick-start)
+
+<img src="docs/one-ui-icons.png" width="820" alt="18 labelled icons including Phone, Wifi, Settings, AiTranscribe, MemoryCollection and SplitVideo">
+
+</div>
 
 ## Quick start
+
+The package includes TypeScript declarations, ES modules and CommonJS builds.
 
 ```sh
 npm install @thatjoshguy/oneui-icons
