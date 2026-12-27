@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <path d="M29.9,14.783C29.9,13.025 28.475,11.6 26.717,11.6H13.283C11.525,11.6 10.1,13.025 10.1,14.783V25.217C10.1,26.975 11.525,28.4 13.283,28.4H26.717C28.475,28.4 29.9,26.975 29.9,25.217V14.783ZM13.387,12.85H26.613L26.753,12.855C27.813,12.927 28.65,13.809 28.65,14.887V25.113L28.645,25.253C28.574,26.313 27.691,27.15 26.613,27.15H13.387L13.247,27.145C12.188,27.074 11.35,26.191 11.35,25.113V14.887L11.355,14.747C11.427,13.688 12.309,12.85 13.387,12.85Z" fill="black" fill-rule="evenodd"/>
+  <path d="M25,19h2v2h-2z" fill="black"/>
+  <path d="M13,19h2v2h-2z" fill="black"/>
+  <path d="M19,22h2v2h-2z" fill="black"/>
+  <path d="M22,19h2v2h-2z" fill="black"/>
+  <path d="M16,19h2v2h-2z" fill="black"/>
+  <path d="M16,16h2v2h-2z" fill="black"/>
+  <path d="M22,16h2v2h-2z" fill="black"/>
+  <path d="M22,22h2v2h-2z" fill="black"/>
+  <path d="M16,22h2v2h-2z" fill="black"/>
+  <path d="M19,16h2v2h-2z" fill="black"/>
+  <path d="M19,19h2v2h-2z" fill="black"/>
+</svg>

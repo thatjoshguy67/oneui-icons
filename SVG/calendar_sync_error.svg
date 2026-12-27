@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <path d="M8.906,4.753C6.162,5.991 4.251,8.77 4.251,12C4.251,15.445 6.427,18.377 9.467,19.473" fill="none" stroke="black" fill-rule="evenodd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M5.192,4.25L8.703,4.25C8.97,4.25 9.187,4.467 9.187,4.734L9.187,8.024" fill="none" stroke="black" fill-rule="evenodd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15.319,19.246C18.062,18.008 19.975,15.229 19.975,12C19.975,8.555 17.799,5.622 14.758,4.526" fill="none" stroke="black" fill-rule="evenodd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19.033,19.75L15.521,19.75C15.255,19.75 15.038,19.533 15.038,19.266L15.038,15.975" fill="none" stroke="black" fill-rule="evenodd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.113,11.955L12.113,8.733" fill="none" stroke="black" fill-rule="evenodd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.112,16.266C12.665,16.266 13.113,15.819 13.113,15.267C13.113,14.714 12.665,14.266 12.112,14.266C11.56,14.266 11.113,14.714 11.113,15.267C11.113,15.819 11.56,16.266 12.112,16.266" fill="black" stroke-width="1.0"/>
+</svg>

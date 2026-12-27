@@ -1,277 +1,110 @@
 # One UI Icons
 
-A comprehensive collection of 1,484 One UI style icons as customizable React + TypeScript components.
-
 [![npm version](https://img.shields.io/npm/v/@thatjoshguy/oneui-icons.svg)](https://www.npmjs.com/package/@thatjoshguy/oneui-icons)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/thatjoshguy67/oneui-icons/blob/main/LICENSE)
 
-## Features
+Use Samsung One UI icons as inline SVG components in React 18 or 19. The package includes TypeScript declarations, ES modules and CommonJS builds.
 
-✨ **1,484 Icons** - Complete One UI icon set<br>
-⚛️ **React Components** - First-class React + TypeScript support  
-🎨 **Customizable** - Easily change size and color via props  
-🌲 **Tree-shakeable** - Only bundle the icons you use  
-📦 **Zero Dependencies** - Only requires React as a peer dependency  
-💪 **TypeScript** - Full type definitions included  
+[Browse SVGs](https://github.com/thatjoshguy67/oneui-icons/tree/main/SVG) · [Find component names](https://github.com/thatjoshguy67/oneui-icons/blob/main/src/index.ts) · [View on npm](https://www.npmjs.com/package/@thatjoshguy/oneui-icons)
 
-## Installation
+![18 One UI icons including Phone, AddContact, Wifi, Settings, AiTranscribe, MemoryCollection and SplitVideo](https://raw.githubusercontent.com/thatjoshguy67/oneui-icons/main/docs/one-ui-icons.png)
 
-```bash
+## Quick start
+
+```sh
 npm install @thatjoshguy/oneui-icons
 ```
 
-```bash
-yarn add @thatjoshguy/oneui-icons
-```
-
-```bash
-pnpm add @thatjoshguy/oneui-icons
-```
-
-## Usage
-
-### Basic Usage
-
-Import and use icons as React components:
+Import icons by name so your bundler can remove unused components. Icons default to **white**. Use `color="currentColor"` to match the surrounding text in light and dark themes.
 
 ```tsx
-import { Warning, Wifi, Watch } from '@thatjoshguy/oneui-icons';
+import { Wifi } from '@thatjoshguy/oneui-icons';
 
-function App() {
+export function ConnectionStatus() {
+  return (
+    <span>
+      <Wifi size="1em" color="currentColor" aria-hidden="true" /> Connected
+    </span>
+  );
+}
+```
+
+## Size, color and SVG props
+
+| Prop | Type | Default | Usage |
+| --- | --- | --- | --- |
+| `size` | `number \| string` | `24` | Sets both width and height. Use `32` for pixels or `"1em"` to follow the font size. |
+| `color` | `string` | `"white"` | Sets the icon color. Accepts CSS colors such as `"#2563eb"` or `"var(--accent)"`. |
+| `className` | `string` | — | Applies a class to the root `<svg>`. |
+
+Other SVG props, including `style`, event handlers and ARIA attributes, pass through to the root `<svg>`. Use the exported `IconProps` type when wrapping an icon.
+
+```tsx
+import { Warning, type IconProps } from '@thatjoshguy/oneui-icons';
+
+export function WarningIcon(props: IconProps) {
+  return <Warning size={20} color="#d97706" {...props} />;
+}
+```
+
+### Accessible labels
+
+When nearby text already conveys the meaning, hide the icon from screen readers with `aria-hidden="true"`. For an icon-only button, label the button. For a standalone status icon, label the SVG.
+
+```tsx
+import { Settings, WifiOff } from '@thatjoshguy/oneui-icons';
+
+export function NetworkControls() {
   return (
     <div>
-      <Warning />
-      <Wifi />
-      <Watch />
+      <button type="button" aria-label="Network settings">
+        <Settings color="currentColor" aria-hidden="true" />
+      </button>
+      <WifiOff color="currentColor" role="img" aria-label="Offline" />
     </div>
   );
 }
 ```
 
-### Customizing Size
+## Find an icon
 
-Control the icon size using the `size` prop (accepts numbers or strings):
+This source tree contains **1,731 icons** and **270 aliases**. The links above follow the main branch. For the exact names available in your installed version, use your editor’s autocomplete inside a named import.
 
-```tsx
-import { Warning } from '@thatjoshguy/oneui-icons';
+Most filenames map to PascalCase component names. For example, `wifi_video_call.svg` becomes `WifiVideoCall`. You can also search by familiar alternatives.
 
-function App() {
-  return (
-    <div>
-      {/* Number (pixels) */}
-      <Warning size={32} />
-      
-      {/* String with unit */}
-      <Warning size="2rem" />
-      
-      {/* Default is 24 */}
-      <Warning />
-    </div>
-  );
-}
-```
+| Component | Also exported as |
+| --- | --- |
+| `Delete` | `Trash`, `Bin` |
+| `Settings` | `Gear` |
+| `Add` | `Plus` |
+| `Wifi` | `WiFi`, `Wireless` |
 
-### Customizing Color
+Each alias points to the same React component. The [alias generator](https://github.com/thatjoshguy67/oneui-icons/blob/main/scripts/aliases.js) also maps corresponding `Outline` and `Filled` variants where available.
 
-Change the icon color using the `color` prop:
+If you’re building a gallery of the entire collection, deduplicate the exports by component identity. This intentionally loads the full set.
 
-```tsx
-import { Warning } from '@thatjoshguy/oneui-icons';
-
-function App() {
-  return (
-    <div>
-      <Warning color="red" />
-      <Warning color="#3b82f6" />
-      <Warning color="currentColor" />
-      
-      {/* Default is 'white' */}
-      <Warning />
-    </div>
-  );
-}
-```
-
-### Adding CSS Classes
-
-Use the `className` prop for additional styling:
-
-```tsx
-import { Warning } from '@thatjoshguy/oneui-icons';
-
-function App() {
-  return (
-    <Warning className="my-custom-class" />
-  );
-}
-```
-
-### Advanced Usage
-
-All standard SVG props are supported via spread:
-
-```tsx
-import { Warning } from '@thatjoshguy/oneui-icons';
-
-function App() {
-  return (
-    <Warning
-      size={48}
-      color="red"
-      className="icon"
-      onClick={() => console.log('clicked')}
-      style={{ cursor: 'pointer' }}
-      aria-label="Warning icon"
-    />
-  );
-}
-```
-
-## TypeScript
-
-The package includes full TypeScript support. Import the `IconProps` type if needed:
-
-```tsx
-import { Warning, IconProps } from '@thatjoshguy/oneui-icons';
-import { FC } from 'react';
-
-const CustomComponent: FC<{ iconProps: IconProps }> = ({ iconProps }) => {
-  return <Warning {...iconProps} />;
-};
-```
-
-### IconProps Interface
-
-```typescript
-interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'width' | 'height'> {
-  size?: number | string;  // Default: 24
-  color?: string;          // Default: 'white'
-  className?: string;
-}
-```
-
-## Available Icons
-
-The collection includes 38 icons from Samsung apps whose manifests declare One UI 9.5. The version identifies the source build. Individual designs may also appear in older releases.
-
-| Source app | Version | Example exports |
-| --- | --- | --- |
-| Voice Recorder | 21.5.95.41 | `AiTranscribe`, `MicrophoneSettings`, `SpeakerSummary` |
-| Memory | 1.0.00.60 | `MemoryCollection`, `ImageStack`, `AddCalendarTask` |
-| Reminder | 12.8.05.22 | `EarlyReminder` |
-| Calendar | 12.8.05.20 | `EventInvitation`, `AddReminder` |
-| Phone | 16.4.00.42 | `AiCallScreening`, `ReportSpam` |
-| Video Editor | 7.6.00.31 | `CinematicLook`, `MotionBlur`, `TextAnimation` |
-
-Other examples include
-
-- `Warning`
-- `Wifi`
-- `Watch`
-- `Video`
-- `Upload`
-- `Tablet`
-- `Settings`
-- `Search`
-- `Notification`
-- `Home`
-- `Calendar`
-- `Battery`
-- `Accessibility`
-- ...and 960 more!
-
-For a complete list of all icons, see the [src/index.ts](src/index.ts) file or explore the [SVG directory](SVG/).
-
-## Tree Shaking
-
-This package is optimized for tree shaking. When using modern bundlers (Webpack 5+, Vite, Rollup, etc.), only the icons you import will be included in your final bundle:
-
-```tsx
-// ✅ Only Warning and Wifi will be bundled
-import { Warning, Wifi } from '@thatjoshguy/oneui-icons';
-
-// ❌ Avoid this - imports everything
+```ts
 import * as Icons from '@thatjoshguy/oneui-icons';
+
+const uniqueIcons = [...new Set(Object.values(Icons))];
 ```
-
-## Finding icons in your editor
-
-Start typing a familiar name in a named import. For example, `Bin`, `Trash` and `Delete` all refer to the same component. Their outline variants share the same artwork too.
-
-```tsx
-import { Trash, BinOutline, Gear, Bell, Mail, Plus } from '@thatjoshguy/oneui-icons';
-```
-
-Other examples include `User` for `Profile`, `Cart` for `Shopping`, `Torch` for `Flashlight` and `Check` for `Selected`. See the [alias list](scripts/aliases.js) for more. The generator also adds matching `Outline` and `Filled` names when those variants exist.
-
-When building a gallery from all exports, use `Object.values(Icons)` with a `Set` to show each component once.
-
-## Icon Naming Convention
-
-Icon component names are converted from the original SVG filenames using PascalCase:
-
-- `warning.svg` → `Warning`
-- `wifi_video_call.svg` → `WifiVideoCall`
-- `XR alt.svg` → `XrAlt`
-- `360.svg` → `360`
-
-## Browser Support
-
-This package supports all modern browsers that support ES2020 and React 18+:
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
 
 ## Development
 
-### Building from Source
+From a checkout of [the repository](https://github.com/thatjoshguy67/oneui-icons), install dependencies, build the package and run the checks.
 
-```bash
-# Install dependencies
-npm install
-
-# Generate React components from SVG files
-npm run generate
-
-# Build the package
+```sh
+npm ci
 npm run build
-
-# Clean generated files
-npm run clean
+node scripts/check-generation.js
+node scripts/check-icons.js
+node scripts/check-aliases.js
 ```
 
-### Project Structure
-
-```
-oneui-icons/
-├── SVG/              # SVG sources for recent additions
-├── scripts/          # Build scripts
-│   └── generate.js   # SVG to React converter
-├── src/
-│   ├── icons/        # Generated React components (gitignored)
-│   ├── types.ts      # TypeScript type definitions
-│   └── index.ts      # Main export file (auto-generated)
-└── dist/             # Built package (gitignored)
-```
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+To contribute an icon, add its source to `SVG/` and run `npm run build`. The build regenerates `src/icons/` and `src/index.ts` before compiling the package into `dist/`. Include the SVG and updated export index in your pull request. For an alias, edit `scripts/aliases.js` and rebuild.
 
 ## License
 
-MIT © 2026
+The package code is available under the [MIT License](https://github.com/thatjoshguy67/oneui-icons/blob/main/LICENSE). Original One UI artwork may be subject to separate licensing terms.
 
-## Related Projects
-
-- [React Icons](https://react-icons.github.io/react-icons/)
-- [Heroicons](https://heroicons.com/)
-- [Lucide Icons](https://lucide.dev/)
-
----
-
-**Note**: This package contains icons from the One UI design system. Please ensure you comply with any applicable licensing terms for the original icons.
-
-This project is not affiliated with or endorsed by Samsung.
+This project is independent of Samsung and is not endorsed by Samsung.
