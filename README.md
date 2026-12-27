@@ -5,11 +5,19 @@
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/readme/title-dark.png">
-    <img src="docs/readme/title.png" width="217" alt="One UI Icons">
+    <img src="docs/readme/title.png" width="235" alt="One UI Icons">
   </picture>
 </h1>
 
 Use Samsung One UI icons as inline SVG components in React 18 and 19.
+
+[![npm version](https://img.shields.io/npm/v/@thatjoshguy/oneui-icons)](https://www.npmjs.com/package/@thatjoshguy/oneui-icons)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![React 18 and 19](https://img.shields.io/badge/React-18%20%7C%2019-20232a?logo=react)](#quick-start)
+
+[![Stars](https://img.shields.io/github/stars/thatjoshguy67/oneui-icons?style=flat)](https://github.com/thatjoshguy67/oneui-icons/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/thatjoshguy67/oneui-icons)](https://github.com/thatjoshguy67/oneui-icons/commits/)
+[![Contributors](https://img.shields.io/github/contributors/thatjoshguy67/oneui-icons)](https://github.com/thatjoshguy67/oneui-icons/graphs/contributors)
 
 [View&nbsp;on&nbsp;npm](https://www.npmjs.com/package/@thatjoshguy/oneui-icons) · [Browse&nbsp;SVGs](https://github.com/thatjoshguy67/oneui-icons/tree/main/SVG) · [Components](https://github.com/thatjoshguy67/oneui-icons/blob/main/src/index.ts) · [Quick&nbsp;start](#quick-start)
 
